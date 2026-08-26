@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Blog Posts</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+    <script>
+    const user =
+        JSON.parse(
+            localStorage.getItem("user")
+        );
+
+    if (!user) {
+
+        alert("Please login first.");
+
+        window.location.href =
+            "login.html";
+
+    }
+</script>
+
+    <nav class="navbar">
+
+        <h1>Blog Platform</h1>
+
+        <div class="nav-links">
+
+            <a href="dashboard.html">
+                Back to Dashboard
+            </a>
+
+            <a href="create-post.html">
+                Create New Post
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="container">
+
+        <h1>My Blog Posts</h1>
+
+        <div id="postsContainer">
+
+            <p>Loading your posts...</p>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/my-posts.js"></script>
+
+</body>
+
+</html>

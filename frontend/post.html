@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Blog Post - Blog Platform</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         LOGIN CHECK
+    ========================================== -->
+
+    <script>
+
+        const postUser =
+            JSON.parse(
+                localStorage.getItem("user")
+            );
+
+        if (!postUser) {
+
+            alert("Please login first.");
+
+            window.location.href =
+                "login.html";
+
+        }
+
+    </script>
+
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <nav class="navbar">
+
+        <h1>
+            Blog Platform
+        </h1>
+
+        <div class="nav-links">
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="my-posts.html">
+                My Posts
+            </a>
+
+            <a href="create-post.html">
+                Create Post
+            </a>
+
+            <button
+                type="button"
+                onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="container">
+
+        <!-- BACK TO DASHBOARD -->
+
+        <a href="dashboard.html">
+            ← Back to Dashboard
+        </a>
+
+
+        <!-- ======================================
+             POST
+        ======================================= -->
+
+        <div
+            id="postContainer"
+            class="post-card"
+            style="margin-top:20px;"
+        >
+
+            <h1>
+                Loading post...
+            </h1>
+
+        </div>
+
+
+        <!-- ======================================
+             COMMENTS
+        ======================================= -->
+
+        <section
+            id="commentsSection"
+            style="margin-top:30px;"
+        >
+
+            <h2>
+                Comments
+            </h2>
+
+
+            <div
+                id="commentsContainer"
+                style="margin-top:20px;"
+            >
+
+                <p>
+                    Loading comments...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             ADD COMMENT
+        ======================================= -->
+
+        <section style="margin-top:30px;">
+
+            <h2>
+                Add a Comment
+            </h2>
+
+
+            <textarea
+                id="commentText"
+                rows="5"
+                placeholder="Write your comment..."
+            ></textarea>
+
+
+            <br>
+
+
+            <button
+                id="addCommentBtn"
+                type="button"
+            >
+                Add Comment
+            </button>
+
+
+            <p
+                id="commentMessage"
+                class="message"
+                style="margin-top:15px;"
+            ></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="js/post.js"></script>
+
+    <script src="js/comments.js"></script>
+
+
+    <!-- ==========================================
+         LOGOUT
+    ========================================== -->
+
+    <script>
+
+        function logout() {
+
+            localStorage.removeItem("user");
+
+            alert("Logged out successfully!");
+
+            window.location.href =
+                "login.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

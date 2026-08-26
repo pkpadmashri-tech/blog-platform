@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard - Blog Platform</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVIGATION
+    ========================================== -->
+
+    <nav class="navbar">
+
+        <h1>
+            Blog Platform
+        </h1>
+
+        <div class="nav-links">
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="my-posts.html">
+                My Posts
+            </a>
+
+            <a href="create-post.html">
+                Create Post
+            </a>
+
+            <button
+                type="button"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="container">
+
+        <h1>
+            Welcome to Blog Platform
+        </h1>
+
+        <p>
+            View all blog posts below.
+        </p>
+
+
+        <!-- ======================================
+             ALL POSTS
+        ======================================= -->
+
+        <section>
+
+            <h2>
+                All Blog Posts
+            </h2>
+
+            <div id="postsContainer">
+
+                <p>
+                    Loading posts...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         DASHBOARD JAVASCRIPT
+    ========================================== -->
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

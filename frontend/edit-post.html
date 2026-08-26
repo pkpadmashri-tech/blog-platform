@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Blog Post - Blog Platform</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         LOGIN CHECK
+    ========================================== -->
+
+    <script>
+
+        const editUser =
+            JSON.parse(
+                localStorage.getItem("user")
+            );
+
+        if (!editUser) {
+
+            alert("Please login first.");
+
+            window.location.href =
+                "login.html";
+
+        }
+
+    </script>
+
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <nav class="navbar">
+
+        <h1>
+            Blog Platform
+        </h1>
+
+        <div class="nav-links">
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="my-posts.html">
+                My Posts
+            </a>
+
+            <a href="create-post.html">
+                Create Post
+            </a>
+
+            <button
+                type="button"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="container">
+
+        <h1>
+            Edit Blog Post
+        </h1>
+
+        <p>
+            Update your blog post below.
+        </p>
+
+
+        <!-- ======================================
+             EDIT FORM
+        ======================================= -->
+
+        <form id="editPostForm">
+
+            <label for="title">
+                Title:
+            </label>
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Enter blog title"
+                required
+            >
+
+
+            <label for="content">
+                Content:
+            </label>
+
+            <textarea
+                id="content"
+                rows="10"
+                placeholder="Write your blog here..."
+                required
+            ></textarea>
+
+
+            <button type="submit">
+                Update Post
+            </button>
+
+            <button
+                type="button"
+                onclick="window.location.href='my-posts.html'"
+            >
+                Cancel
+            </button>
+
+        </form>
+
+
+        <p
+            id="message"
+            class="message"
+        ></p>
+
+    </main>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="js/edit-post.js"></script>
+
+
+    <!-- ==========================================
+         LOGOUT
+    ========================================== -->
+
+    <script>
+
+        function logout() {
+
+            localStorage.removeItem("user");
+
+            alert("Logged out successfully!");
+
+            window.location.href =
+                "login.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
